@@ -1,0 +1,245 @@
+/* RESET E PADRÕES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #ffffff;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* VARIÁVEIS */
+:root {
+    --primary: #004a99;
+    --secondary: #00a896;
+    --light: #f4f7f6;
+    --white: #ffffff;
+    --text: #333;
+}
+
+/* CONTAINER */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* BOTÕES */
+.btn {
+    padding: 12px 28px;
+    border-radius: 50px;
+    border: none;
+    background: var(--secondary);
+    color: var(--white);
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: var(--primary);
+    transform: scale(1.05);
+}
+
+/* HEADER */
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    background: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.logo span {
+    color: var(--secondary);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--secondary);
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    padding-top: 80px;
+    background: linear-gradient(rgba(255,255,255,0.9), rgba(240,248,255,0.9)),
+                url('https://images.unsplash.com/photo-1576086213369-97a306d36557?q=80&w=2000') center/cover;
+}
+
+.hero h1 {
+    font-size: 46px;
+    margin-bottom: 20px;
+}
+
+.hero span {
+    color: var(--secondary);
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    margin-bottom: 30px;
+    color: #555;
+}
+
+/* PROBLEMA */
+.problem {
+    background: var(--light);
+    padding: 80px 0;
+}
+
+.problem-container {
+    display: flex;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.problem-graphic {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 10px;
+    border-left: 5px solid red;
+}
+
+/* SOLUÇÃO */
+.solution {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.feature-card {
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+/* SOBRE */
+.about-public {
+    background: var(--primary);
+    color: var(--white);
+    padding: 80px 0;
+}
+
+.split-container {
+    display: flex;
+    gap: 40px;
+}
+
+.split-box {
+    background: rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 10px;
+}
+
+/* FOOTER */
+footer {
+    background: #111;
+    color: #bbb;
+    padding: 40px 0;
+    text-align: center;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+
+    .problem-container,
+    .split-container {
+        flex-direction: column;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+
+/* --- SEÇÃO CADASTRO --- */
+.cadastro {
+    padding: 80px 0;
+    background-color: var(--light-bg);
+}
+
+.cadastro h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.cadastro form {
+    max-width: 500px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.cadastro input,
+.cadastro select,
+.cadastro textarea {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.cadastro textarea {
+    resize: none;
+    height: 100px;
+}
+
+.cadastro input:focus,
+.cadastro select:focus,
+.cadastro textarea:focus {
+    outline: none;
+    border-color: var(--secondary-teal);
+    box-shadow: 0 0 5px rgba(0,168,150,0.3);
+}

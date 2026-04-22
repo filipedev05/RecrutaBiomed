@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecrutaBiomed | A Ponte para o Mercado de Trabalho</title>
+    <style>
+        /* --- ESTILOS GERAIS (CSS) --- */
+        
+        /* Paleta de Cores baseada em Biomedicina */
+        :root {
+            --primary-blue: #004a99; /* Azul confiável, hospitalar */
+            --secondary-teal: #00a896; /* Verde água, biotecnologia */
+            --light-bg: #f4f7f6; /* Fundo muito claro */
+            --dark-text: #333;
+            --white: #ffffff;
+            --accent-glow: rgba(0, 168, 150, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        /* Utilitários */
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        h1, h2, h3 { color: var(--primary-blue); font-weight: 700; }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--secondary-teal);
+            color: var(--white);
+            border-radius: 50px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+
+        /* --- Barra de Navegação --- */
+        header {
+            background-color: var(--white);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+
+        .logo span { color: var(--secondary-teal); }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            font-size: 15px;
+            color: var(--dark-text);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover { color: var(--secondary-teal); }
+
+        /* --- Hero Section (Início) --- */
+        .hero {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(240,248,255,0.9) 100%), 
+                        url('https://images.unsplash.com/photo-1576086213369-97a306d36557?q=80&w=2000') no-repeat center center/cover;
+            /* Nota: Substitua esta URL por uma imagem de laboratório real depois */
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px; /* Desconto do header fixo */
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(to right, var(--primary-blue), var(--secondary-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: #555;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+        }
+
+        /* --- Seção O Problema --- */
+        .problem {
+            padding: 80px 0;
+            background-color: var(--light-bg);
+        }
+
+        .problem h2 { text-align: center; margin-bottom: 50px; }
+
+        .problem-container {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .problem-text { flex: 1; }
+        .problem-graphic {
+            flex: 1;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-left: 5px solid #ff4444; /* Cor de alerta para o problema */
+        }
+
+        .problem-graphic h3 { color: #ff4444; margin-bottom: 15px; }
+        .example-case {
+            background-color: #fff1f1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 14px;
+            border-style: dashed;
+            border-width: 1px;
+            border-color: #ffcccc;
+        }
+
+        /* --- Seção Solução --- */
+        .solution {
+            padding: 80px 0;
+        }
+
+        .solution h2 { text-align: center; margin-bottom: 10px; }
+        .section-subtitle { text-align: center; color: #666; margin-bottom: 50px; max-width: 600px; margin-left: auto; margin-right: auto;}
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent-glow);
+            box-shadow: 0 10px 25px var(--accent-glow);
+            transform: translateY(-5px);
+        }
+
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(0, 168, 150, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            color: var(--secondary-teal);
+            font-size: 30px;
+        }
+
+        .feature-card h3 { font-size: 20px; margin-bottom: 10px; }
+        .feature-card p { font-size: 15px; color: #666; }
+
+        /* --- Seção Quem Somos/Público --- */
+        .about-public {
+            padding: 80px 0;
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .about-public h2, .about-public h3 { color: var(--white); }
+        .about-public h2 { text-align: center; margin-bottom: 50px;}
+
+        .split-container {
+            display: flex;
+            gap: 40px;
+        }
+
+        .split-box {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        .split-box h3 {
+            border-bottom: 2px solid var(--secondary-teal);
+            display: inline-block;
+            padding-bottom: 5px;
+            margin-bottom: 20px;
+        }
+
+        .split-box p { font-size: 15px; opacity: 0.9; margin-bottom: 15px; }
+
+      
+        /* --- Footer --- */
+        footer {
+            background-color: #1a1a1a;
+            color: #bbb;
+            padding: 50px 0 20px 0;
+            font-size: 14px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo .logo { color: var(--white); }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+        }
+
+        /* Responsividade Básica */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 32px; }
+            .problem-container, .split-container { flex-direction: column; }
+            .nav-links { display: none; } /* Simplicidade para o exemplo */
+        }
+    </style>
+</head>
+
+<script>
+document.getElementById("formBiomed").addEventListener("submit", function(e){
+    e.preventDefault();
+    alert("Cadastro de biomédico realizado com sucesso!");
+});
+
+document.getElementById("formEmpresa").addEventListener("submit", function(e){
+    e.preventDefault();
+    alert("Cadastro de empresa realizado com sucesso!");
+});
+</script>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Recruta<span>Biomed</span></div>
+                <ul class="nav-links">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#problema">O Problema</a></li>
+                    <li><a href="#solucao">Como Funciona</a></li>
+                    <li><a href="#publico">Público</a></li>
+                </ul>
+                <button class="btn">Contato</button>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>A ponte essencial entre a <span>graduação</span> e o mercado de <span>Biomedicina</span>.</h1>
+            <p>Capacitamos recém-formados com treinamento prático focado na realidade das vagas, e entregamos profissionais prontos e avaliados para clínicas e laboratórios.</p>
+            <div class="hero-btns">
+                <a href="#cadastro-biomed" class="btn">Sou Biomédico</a>
+<a href="#cadastro-empresa" class="btn" style="background-color: var(--primary-blue); margin-left: 10px;">Sou Empresa</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="problema" class="problem">
+        <div class="container">
+            <h2>O Desafio no Mercado de Saúde</h2>
+            <div class="problem-container">
+                <div class="problem-text">
+                    <p>Identificamos um paradoxo crítico atualmente: muitos estudantes concluem a graduação em Biomedicina com excelência acadêmica, mas enfrentam barreiras intransponíveis para conquistar o primeiro emprego.</p>
+                    <br>
+                    <p>Isso ocorre porque a grande maioria dos empregadores exige experiência prévia prática (muitas vezes de 1 a 3 anos), algo que os estágios obrigatórios nem sempre conseguem suprir em sua totalidade.</p>
+                </div>
+                <div class="problem-graphic">
+                    <h3>O Cenário Real</h3>
+                    <p>Grandes empresas de medicina diagnóstica exigem registro no conselho E experiência profissional comprovada na área.</p>
+                    <div class="example-case">
+                        <strong>Exemplo de Requisito de Vaga:</strong><br>
+                        "Experiência profissional entre 1 e 3 anos em análises clínicas."
+                    </div>
+                    <p style="margin-top:15px; font-size: 14px; color: #666;">Isso se torna um obstáculo para quem busca a primeira oportunidade.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="solucao" class="solution">
+        <div class="container">
+            <h2>Nossa Solução Estratégica</h2>
+            <p class="section-subtitle">Conectamos as necessidades de laboratórios à energia dos recém-formados através de capacitação direcionada.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon-box">&#128300;</div> <h3>Treinamento Prático</h3>
+                    <p>Capacitação baseada em situações reais do dia a dia da profissão, em áreas muitas vezes não contempladas pelos estágios.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box">&#9881;</div> <h3>Agilidade Operacional</h3>
+                    <p>Para empresas: entregamos profissionais treinados e avaliados tecnicamente em um período de 15 a 30 dias.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box">&#128201;</div> <h3>Redução de Turn-over</h3>
+                    <p>Garantimos inserção assertiva, reduzindo drasticamente a rotatividade e poupando o tempo de funcionários sêniores com treinamento.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box">&#127891;</div> <h3>Certificados Oficiais</h3>
+                    <p>Nossos treinamentos geram certificados que valorizam o currículo e comprovam a capacitação profissional do biomédico.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="publico" class="about-public">
+        <div class="container">
+            <h2>Essência e Conexão</h2>
+            <div class="split-container">
+                <div class="split-box">
+                    <h3>O Significado</h3>
+                    <p><strong>Recruta:</strong> Vem de recrutamento. Significa buscar, selecionar e conectar profissionais qualificados.</p>
+                    <p><strong>Biomed:</strong> Abreviação de Biomedicina, área voltada para análises, pesquisas e diagnósticos.</p>
+                    <p>A RecrutaBiomed é uma empresa especializada em fortalecer o desenvolvimento da biomedicina facilitando a inserção de talentos no mercado.</p>
+                </div>
+                <div class="split-box">
+                    <h3>Público-Alvo</h3>
+                    <p><strong>Para Profissionais:</strong> Biomédicos recém-formados ou estudantes em fase final de graduação que buscam experiência prática.</p>
+                    <p><strong>Para Instituições:</strong> Clínicas, laboratórios, centros de estética e institutos de pesquisa que necessitam de mão de obra qualificada e com treinamento específico.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section id="cadastro-biomed" class="cadastro">
+    <div class="container">
+        <h2>Cadastro de Biomédico</h2>
+
+        <form id="formBiomed">
+            <input type="text" placeholder="Nome completo" required>
+            <input type="email" placeholder="E-mail" required>
+            <input type="password" placeholder="Senha" required>
+
+            <input type="text" placeholder="CRBM (Registro profissional)" required>
+            <input type="text" placeholder="Área de atuação" required>
+
+            <select required>
+                <option value="">Nível de experiência</option>
+                <option>Sem experiência</option>
+                <option>Estágio</option>
+                <option>1-2 anos</option>
+                <option>3+ anos</option>
+            </select>
+
+            <textarea placeholder="Fale sobre você"></textarea>
+
+            <button class="btn">Cadastrar</button>
+        </form>
+    </div>
+</section>
+
+<!-- Cadastro Empresa -->
+<section id="cadastro-empresa" class="cadastro">
+    <div class="container">
+        <h2>Cadastro de Empresa</h2>
+
+        <form id="formEmpresa">
+            <input type="text" placeholder="Nome da empresa" required>
+            <input type="email" placeholder="E-mail corporativo" required>
+            <input type="password" placeholder="Senha" required>
+
+            <input type="text" placeholder="CNPJ" required>
+            <input type="text" placeholder="Área de atuação" required>
+
+            <input type="text" placeholder="Cidade / Estado" required>
+
+            <textarea placeholder="Descrição da empresa"></textarea>
+
+            <button class="btn">Cadastrar</button>
+        </form>
+    </div>
+</section>
+
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">Recruta<span>Biomed</span></div>
+                    <p>Facilitando a inserção de talentos no mercado de saúde.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Links</h4>
+                    <ul>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">Contato</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 RecrutaBiomed. Projeto Acadêmico de Biomedicina.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
